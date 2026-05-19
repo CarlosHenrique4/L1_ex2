@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista 1 exercício 2</title>
+</head>
+<body>
+    <h1>Dias da semana</h1>
+
+    <form action="/classificar" method="post">
+        <label for="numero">Digite um número:</label><br>
+        <input type="text" name="numero" id="numero"><br>
+        <button type="submit">Calcular</button>
+    </form>
+    
+    <% 
+     if(resultado){
+        // com dados de retorno
+        %>
+        <h2>Dia: <%= resultado.dia %></h2>
+        <%
+     }else{
+        //sem dados de retorno
+        %>
+            <h2>Não temos retorno</h2>
+        <%
+     }
+    %>
+
+</body>
+</html>
