@@ -1,49 +1,96 @@
-// 2-) Faça um Programa que leia um número e exiba o dia correspondente da semana. Use a seguinte
-// correspondência: 1 – Domingo, 2 – segunda-feira, 3 – terça-feira, assim por diante, se digitar outro valor
-// deve aparecer “Valor inválido!”.
 const express = require("express");
 const router = express.Router();
+const { body, validationResult } = require("express-validator");
 
-router.get("/", (req,res)=>{
-    res.render("pages/index", {resultado:null})
-})
+router.get("/", (req, res) => {
 
-router.post("/classificar", (req,res)=>{
-    let resultado = parseInt(req.body.numero)
+    res.render("pages/index", {
+        erros: null,
+        resultado: null,
+        valores: { diasemana: "" }
+    });
 
-    switch(resultado){
-        case 0 :
-            resultado = "Domingo"
-            break
-            case 1 :
-               resultado = "Segunda"
-                break
-                case 2 :
-                   resultado = "Terça"
-                    break
-                    case 3:
-                       resultado = "Quarta"
-                        break
-                        case 4:
-                           resultado = "Quinta"
-                            break
-                            case 5:
-                               resultado= "Sexta"
-                                break
-                                case 6:
-                                   resultado="Sábado"
-                                    break
-                                    default:
-                                       resultado = "Valor Inválido"
-    }
-   
+});
+
+router.post(
+
+    "/classificar",
+
     
-    let objJson = {"dia":resultado}
+    body("diasemana")
+        .isInt({ min: 1, max: 7 })
+        .withMessage("Digite um número entre 1 e 7."),
 
-    res.render("pages/index", {"resultado":objJson})
+    (req, res) => {
 
+        
+        const errors = validationResult(req);
 
-})
+        
+        if (!errors.isEmpty()) {
 
+            return res.render("pages/index", {
+                erros: errors,
+                resultado: null,
+                valores: req.body
+            });
+
+        }
+
+       
+        let diasemana = parseInt(req.body.diasemana);
+
+        let categoria = "";
+
+        
+        if (diasemana == 1) {
+
+            categoria = "Domingo";
+
+        } else if (diasemana == 2) {
+
+            categoria = "Segunda-Feira";
+
+        } else if (diasemana == 3) {
+
+            categoria = "Terça-Feira";
+
+        } else if (diasemana == 4) {
+
+            categoria = "Quarta-Feira";
+
+        } else if (diasemana == 5) {
+
+            categoria = "Quinta-Feira";
+
+        } else if (diasemana == 6) {
+
+            categoria = "Sexta-Feira";
+
+        } else if (diasemana == 7) {
+
+            categoria = "Sábado";
+
+        } else {
+
+            categoria = "Valor inválido";
+
+        }
+
+       
+        let objJson = {
+            categoria: categoria
+        };
+
+       
+        return res.render("pages/index", {
+            erros: null,
+            resultado: objJson,
+            valores: req.body
+        });
+
+    }
+
+);
 
 module.exports = router;
